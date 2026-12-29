@@ -24,33 +24,31 @@ That only works because it is true. The identity file holds facts, not instructi
 
 ## Install
 
-Open **PowerShell** (Start menu, type `powershell`) and run these one at a time.
+You install Claude Code, then Claude fetches this kit and does the rest.
 
-```powershell
-winget install --id Git.Git -e
-```
+1. Open **PowerShell** (Start menu, type `powershell`) and run:
 
 ```powershell
 irm https://claude.ai/install.ps1 | iex
 ```
 
-Close PowerShell and open a new one, then:
+2. Close PowerShell, open a new one, and start Claude:
 
 ```powershell
-git clone https://github.com/skarmscode/shop-kit "$HOME\shop-kit"
-cd "$HOME\shop-kit"
 claude
 ```
 
-If PowerShell says `claude` is not recognized, close it, open a new one and try again. If it still is not recognized, start it by its full path instead: `& "$HOME\.local\bin\claude.exe"`
+If PowerShell says `claude` is not recognized, close it, open a new one and try again. If it still is not recognized, start it by its full path instead: `& $HOME\.local\bin\claude.exe`
 
-The first time Claude starts it asks you to sign in and to trust this folder. Say yes to both. Then type:
+3. The first time Claude starts it asks you to sign in (use your Claude account, not an API key) and to trust the folder it is in. Say yes to both.
+
+4. Paste this to Claude:
 
 ```
-Read SETUP.md and set me up.
+Set me up using the kit at https://github.com/skarmscode/shop-kit. Install Git for Windows with winget if it isn't installed, clone the kit into a shop-kit folder in my home folder, then read SETUP.md in it and follow it.
 ```
 
-Claude takes it from there. Expect it to ask your permission often during setup, because it is creating your vault and its own settings outside this folder. That is normal. It will also ask before it installs anything or changes a Windows setting.
+Claude takes it from there. Expect it to ask your permission often during setup, because it is installing Git and creating your vault and its own settings. That is normal. It will also ask before it installs anything else or changes a Windows setting.
 
 If someone gave you a zip of prepared notes for your business, save it somewhere easy to find, such as Downloads. Claude will ask about it and put it in place.
 

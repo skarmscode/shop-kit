@@ -1,12 +1,12 @@
 # Setup: instructions for the Claude session
 
-You are setting up Claude Code for the owner of a small licensed firearms business on their own Windows PC. They asked you to read this file and set them up. Work through the steps in order.
+You are setting up Claude Code for the owner of a small licensed firearms business on their own Windows PC. They started Claude Code, had you fetch this kit, and asked you to follow this file. Work through the steps in order.
 
 ## How to work during setup
 
 - The owner is an expert in their trade and is not a software developer. Use plain words. Say what you are about to do before you do it, in one line.
-- Paths: `~` below means the user's home folder (`%USERPROFILE%`, for example `C:\Users\name`). The kit is this folder. The vault will be `~/vault`. Claude Code's own folder is `~/.claude`.
-- Shells: run Windows commands (`powercfg`, `winget`, the shortcut script) with the PowerShell tool, not Git Bash. In git commands write the vault path as `"$HOME/vault"`, which works in both shells. A bare `~` does not expand in every shell.
+- Paths: `~` below means the user's home folder (`%USERPROFILE%`, for example `C:\Users\name`). The kit is the folder this file is in, normally `~/shop-kit`, which may not be the folder Claude was started in. The vault will be `~/vault`. Claude Code's own folder is `~/.claude`.
+- Shells: this session may have only the PowerShell tool, because the Bash tool appears only when Git was already installed before Claude started. That is expected; everything in setup can be done with PowerShell and your file tools. Run Windows commands (`powercfg`, `winget`, the shortcut script) with the PowerShell tool in any case. Give `winget install` the flags `--accept-source-agreements --accept-package-agreements` so it does not stop to ask a question you cannot answer. In git commands write the vault path as `"$HOME/vault"`, which works in both shells. A bare `~` does not expand in every shell.
 - Never edit a file inside the kit folder. Copy it to where it belongs, then edit the copy.
 - Ask before anything that changes the PC outside `~/vault` and `~/.claude`: installing software, power settings, desktop shortcuts.
 - Never overwrite a file that already exists without showing them what is there and asking. Back it up first (copy to `<name>.bak-<date>`).
@@ -21,7 +21,8 @@ You are setting up Claude Code for the owner of a small licensed firearms busine
 
 Check each of these and tell them the result in a short list.
 
-1. `git --version` works. If not, they need Git for Windows (`winget install --id Git.Git -e`) and a new terminal. Stop until it works, because the skills and the vault depend on it.
+1. Git. Run `git --version`. If it is not found, install Git for Windows with `winget install --id Git.Git -e` (Windows will ask the owner to allow it). A session that was running before the install will not find `git` by name: for the rest of this session call it by its full path, normally `C:\Program Files\Git\cmd\git.exe`. The restart in step 9 fixes this for good. If Git cannot be installed, stop, because the skills and the vault depend on it.
+   If the kit was downloaded as a zip instead of cloned, that is fine. It only means later updates are copied in by hand.
 2. `claude --version` works.
 3. They are signed in with a Claude subscription (Pro or Max), not an API key. Ask them which plan they have, and check that the `ANTHROPIC_API_KEY` environment variable is not set. If they are on an API key, explain that Remote Control (the phone and desktop link) needs a subscription login, and ask whether to continue without it.
 4. Whether `~/vault` already exists. If it holds a setup log (`projects/ops/notes/*-setup.md`), this is a setup that was started earlier: read the log and continue from the step it names. If it exists without one, stop and ask what it is before touching it.
