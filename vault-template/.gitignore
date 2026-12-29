@@ -1,0 +1,5 @@
+# Regulated and personal data never enters git.
+private/*
+!private/README.md
+# Obsidian's per-machine window state
+.obsidian/workspace*
