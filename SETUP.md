@@ -102,7 +102,8 @@ $s.WorkingDirectory = "$env:USERPROFILE\vault"
 $s.Save()
 ```
 
-3. Optional: Obsidian is a free app for browsing the vault as linked notes (`winget install --id Obsidian.Obsidian -e`, then "Open folder as vault" on `~/vault`). The vault works without it.
+3. Install the Claude desktop app, so they can follow and steer sessions from a window on the PC as well as from the phone. Check whether it is already installed. If not, look it up with `winget show Anthropic.Claude` and confirm the result is the Claude desktop app published by Anthropic before installing it with winget. If winget does not have it, have the owner download the Windows installer from https://claude.ai/download and run it. They sign in with the same Claude account they use here.
+4. Optional: Obsidian is a free app for browsing the vault as linked notes (`winget install --id Obsidian.Obsidian -e`, then "Open folder as vault" on `~/vault`). The vault works without it.
 
 Record what you changed in `~/vault/infra/this-pc.md`.
 
@@ -115,7 +116,7 @@ Walk them through the rest. They do the tapping.
 1. They close this session and start a new one from the vault (the shortcut, or `cd "$HOME\vault"` then `claude`), confirm the Remote Control prompt, and type the continue line.
 2. On the phone: open the Claude app, signed in to the same account, and go to the **Code** tab. The session should be in the list. Have them send a message from the phone and watch it arrive on the PC.
 3. In `/config`, show them the push notification options so the phone buzzes when Claude needs an answer. They choose.
-4. Desktop app: if they use the Claude desktop app, check whether the terminal session shows up there. This is not clearly documented for Windows, so record what actually happens. If it does not show, tell them the browser view at https://claude.ai/code lists the same sessions.
+4. Desktop app: have them open the Claude desktop app, signed in to the same account, and find this session in its Code section, the same way as on the phone. Have them send a message from the app and watch it arrive here. Record in the setup log where the session appeared. If it does not show, check the app's settings for a Remote Control or Claude Code option, and tell them the browser view at https://claude.ai/code lists the same sessions in the meantime.
 5. Finish anything from step 7 that was waiting on a restart, such as checking the email connector.
 
 Limits to tell them: closing the terminal window takes that session offline, and a few commands only work at the PC.
@@ -128,7 +129,7 @@ Check each item and report pass or fail:
 - `~/.claude/CLAUDE.md` exists and names the vault.
 - `/todo`, `/wakeup`, `/wrapup`, `/harvest` and `/tour` appear in the skill list of this session.
 - `remoteControlAtStartup` is `true` in `~/.claude/settings.json`.
-- The phone reached a session.
+- The phone and the desktop app each reached a session.
 
 Finish the setup log: what was installed, what was skipped and why, what failed, and what is left as todos. Commit the vault.
 

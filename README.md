@@ -20,7 +20,7 @@ That only works because it is true. The identity file holds facts, not instructi
 
 - A paid Claude plan (Pro or Max), signed in with your Claude account. Remote Control does not work with an API key.
 - About an hour. Most of it is the interview.
-- The Claude app on your phone, signed in to the same account.
+- The Claude app on your phone, signed in to the same account. Setup installs the Claude desktop app on the PC for you.
 
 ## Install
 
